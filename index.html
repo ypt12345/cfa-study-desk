@@ -657,7 +657,7 @@ footer{padding:44px 0 64px;color:var(--muted);font-size:13px}
         <p>这是一个真实的个人学习项目：代码可运行、数据可复现、截图来自实机。欢迎交流 AI 协作开发、学习工具设计，或者实习机会。</p>
       </div>
       <div class="cta-btns">
-        <a class="btn solid" href="mailto:yptjes1110@163.com">✉ 发邮件</a>
+        <a class="btn solid" id="mailTo" href="mailto:yptjes1110@163.com" data-email="yptjes1110@163.com">✉ 发邮件</a>
         <a class="btn" href="https://github.com/ypt12345/cfa-study-desk" target="_blank" rel="noopener">看代码</a>
         <button class="btn" id="copyLink2">🔗 复制本页链接</button>
       </div>
@@ -711,6 +711,16 @@ footer{padding:44px 0 64px;color:var(--muted);font-size:13px}
   var cl = $('#copyLink'), cl2 = $('#copyLink2');
   if (cl) cl.addEventListener('click', copyLink);
   if (cl2) cl2.addEventListener('click', copyLink);
+
+  /* 发邮件：打开邮件客户端，同时复制邮箱兜底 */
+  var mailBtn = document.getElementById('mailTo');
+  if (mailBtn) mailBtn.addEventListener('click', function () {
+    var em = mailBtn.getAttribute('data-email') || '';
+    if (!em || em.indexOf('example.com') >= 0) { toast('邮箱还没配置'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(em).then(function () { toast('📋 邮箱已复制：' + em); }, function () { toast('邮箱：' + em); });
+    } else { toast('邮箱：' + em); }
+  });
 
   /* ---------- Marquee 复制一份实现无缝 ---------- */
   var mq = $('#marquee');
