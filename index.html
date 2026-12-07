@@ -103,10 +103,10 @@ p{margin:0}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .hero-note{margin-top:18px;font-size:13px;color:var(--muted);max-width:580px}
 .hero-visual{position:relative;will-change:transform}
-.hero-card{position:relative;overflow:hidden;padding:10px;border-radius:26px;background:rgba(255,255,255,.65);backdrop-filter:saturate(1.8) blur(24px);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-lg);transform-style:preserve-3d}
+.hero-card{position:relative;z-index:1;overflow:hidden;padding:10px;border-radius:26px;background:rgba(255,255,255,.65);backdrop-filter:saturate(1.8) blur(24px);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-lg);transform-style:preserve-3d}
 .hero-card::after{content:"";position:absolute;left:10px;right:10px;bottom:10px;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.94));border-radius:0 0 18px 18px;pointer-events:none}
 .hero-card img{display:block;width:100%;height:auto;border-radius:18px;background:#eef1fa}
-.float-tag{position:absolute;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:750;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);animation:bob 5.5s ease-in-out infinite}
+.float-tag{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:750;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);animation:bob 5.5s ease-in-out infinite}
 .float-tag.t1{top:-18px;right:16px}
 .float-tag.t2{bottom:-18px;left:-14px;animation-delay:-2.6s}
 @keyframes bob{50%{transform:translateY(-7px)}}
@@ -621,7 +621,7 @@ footer{padding:44px 0 64px;color:var(--muted);font-size:13px}
           <h3 style="font-size:17px">项目规模（自动统计）</h3>
           <p style="color:var(--ink2);font-size:13.5px;margin-top:6px">下面这些数字由构建脚本从项目文件中实时统计，不是手写的。</p>
           <div class="scale-grid">
-            <div><div class="k">手写代码</div><b>6954 行</b></div>
+            <div><div class="k">手写代码</div><b>6955 行</b></div>
             <div><div class="k">数据文件</div><b>1051 KB</b></div>
             <div><div class="k">构建脚本</div><b>12 个</b></div>
             <div><div class="k">开发周期</div><b>43 天</b></div>
