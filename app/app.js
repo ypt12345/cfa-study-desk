@@ -1537,7 +1537,10 @@ function renderNav() {
       ICON[n.id] + '<span class="nlbl">' + n.label + '</span>' + badge + '</button>';
   }).join('');
 }
+var lastView = null;
 function render() {
+  var sameView = lastView === state.view;
+  var keepY = sameView ? (window.pageYOffset || document.documentElement.scrollTop || 0) : 0;
   applyTheme(); renderNav();
   var v = state.view === 'quiz' ? viewQuiz() : (VIEWS[state.view] || viewToday)();
   $('#vTitle').textContent = v.title || '';
@@ -1547,7 +1550,14 @@ function render() {
   $('#dday').textContent = 'D-' + Math.max(0, diffDays(examDate()));
   if (v.after) { try { v.after(); } catch (e) { console.error(e); } }
   try { if (location.hash.slice(1) !== state.view) history.replaceState(null, '', '#' + state.view); } catch (e) { }
-  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  lastView = state.view;
+  if (sameView) {
+    /* 同一页面内的更新：保持当前滚动位置，不跳回顶部 */
+    window.scrollTo(0, keepY);
+    requestAnimationFrame(function () { window.scrollTo(0, keepY); });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
 }
 
 /* ---------------- 交互 ---------------- */
