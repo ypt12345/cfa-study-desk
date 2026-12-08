@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>演示版 · CFA 学习台 · 2027 · 2/25 考试</title>
+<meta name="description" content="CFA 本地学习台：计划、题库、错题本、进度">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-ribbon">演示版 · 学习资料均为示例占位文件，进度为模拟数据</div>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">CFA</div>
+      <div class="txt"><b>CFA 学习台</b><span>2027 · 2/25 08:00</span></div>
+    </div>
+    <nav id="nav" aria-label="主导航"></nav>
+    <div class="side-foot">
+      <div class="dday"><b id="dday">—</b><small>距考试</small></div>
+      <button class="side-btn" data-act="theme" title="切换主题">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg>
+        <span id="themeLbl">主题：跟随系统</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="vTitle">今日</h1>
+        <p class="sub" id="vSub"></p>
+      </div>
+      <div class="chips" id="vChips"></div>
+    </div>
+    <section id="view"></section>
+  </main>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-x" data-act="closeModal" aria-label="关闭">✕</button>
+    <h3 id="modalT"></h3>
+    <div id="modalB"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>window.CFA_DEMO = true;</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
